@@ -24,6 +24,9 @@ export type Education = {
   year: string;
 };
 
+// URL website live. Digunakan untuk link preview (OG image) — kalau tukar domain, tukar sini.
+export const siteUrl = "https://mahmud-portfolio-site.vercel.app";
+
 export const profile = {
   name: "Mahmud Sayuti",
   fullName: "Mahmud Sayuti Bin Mustarim",

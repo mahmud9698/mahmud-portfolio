@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { profile } from "@/data/portfolio";
+import { profile, siteUrl } from "@/data/portfolio";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -19,6 +19,9 @@ const geistMono = Geist_Mono({
 const title = `${profile.name} | ${profile.role}`;
 
 export const metadata: Metadata = {
+  // metadataBase = domain untuk URL gambar preview (og:image). Tanpa ni, Next.js teka domain
+  // dari Vercel — dan tekaan tu boleh salah (cth: domain lama lepas tukar nama).
+  metadataBase: new URL(siteUrl),
   title,
   description: profile.tagline,
   openGraph: {
