@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/*
+  THEME TOKENS
+  Semua warna website ditentukan kat sini je.
+  Component guna nama "semantic" (bg-background, text-muted, text-accent...)
+  jadi bila tukar theme / dark mode, component tak perlu diubah.
+*/
+
+/* Light mode (default) */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;   /* text utama */
+  --muted: #737373;        /* text kedua: description, tarikh */
+  --surface: #f5f5f5;      /* background card */
+  --border: #e5e5e5;       /* garisan & border card */
+  --accent: #047857;       /* emerald-700: link, button, highlight */
+  --accent-hover: #065f46; /* emerald-800 */
+}
+
+/*
+  Dark mode: aktif bila <html data-theme="dark">.
+  Siapa set attribute tu? Script kecil dalam layout.tsx (ikut pilihan user / setting OS),
+  dan button ThemeToggle bila user klik.
+*/
+[data-theme="dark"] {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --muted: #a3a3a3;
+  --surface: #171717;
+  --border: #262626;
+  --accent: #10b981;       /* emerald-500: lebih terang supaya nampak atas gelap */
+  --accent-hover: #34d399; /* emerald-400 */
+  color-scheme: dark;      /* scrollbar & form browser pun jadi gelap */
+}
+
+/* Bagi Tailwind faham class "dark:" ikut data-theme (bukan setting OS) */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Daftar token sebagai Tailwind class: bg-surface, text-muted, border-border, text-accent... */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth; /* klik link navbar -> scroll lembut ke section */
+}
+
+/*
+  ANIMASI
+  Semua dalam @media (prefers-reduced-motion: no-preference):
+  hanya aktif kalau user TAK set "reduce motion" dalam OS. Yang set tu, content terus nampak.
+*/
+@keyframes fade-up {
+  /* Guna "transform", BUKAN "translate": Tailwind (cth hover:-translate-y-1) guna property
+     "translate". Kalau animasi pun guna "translate", efek hover card akan terkunci. */
+  from {
+    opacity: 0;
+    transform: translateY(2rem); /* mula 2rem ke bawah */
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* .fade-up = animasi sekali masa page load (untuk Hero) */
+  .fade-up {
+    /* Tulis satu-satu (bukan shorthand "animation: ...") supaya tak reset animation-delay
+       yang kita set guna class Tailwind [animation-delay:100ms] dalam Hero */
+    animation-name: fade-up;
+    animation-duration: 0.7s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+  }
+
+  /*
+    .reveal = animasi ikut SCROLL (scroll-driven animation, CSS je, takde JavaScript).
+    animation-timeline: view() = animasi bergerak ikut kedudukan element dalam skrin.
+    animation-range = mula bila element mula masuk skrin, habis bila dah masuk separuh.
+    @supports = browser lama yang tak support? Takpe, content terus nampak macam biasa.
+  */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.2s, color 0.2s; /* tukar theme secara lembut */
+}
