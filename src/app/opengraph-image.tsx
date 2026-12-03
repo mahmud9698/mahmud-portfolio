@@ -31,8 +31,8 @@ export default async function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "#0a0a0a",
-          color: "#ededed",
+          background: "#080b0d",
+          color: "#e6ecef",
           fontFamily: "Geist",
         }}
       >
@@ -42,7 +42,7 @@ export default async function OpengraphImage() {
             width: 72,
             height: 72,
             borderRadius: 18,
-            background: "#047857",
+            background: "#7299a7",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -65,16 +65,16 @@ export default async function OpengraphImage() {
           <div style={{ fontSize: 88, fontWeight: 700, letterSpacing: -2 }}>
             {profile.name}
           </div>
-          <div style={{ fontSize: 48, color: "#10b981", marginTop: 8 }}>
+          <div style={{ fontSize: 48, color: "#7299a7", marginTop: 8 }}>
             {profile.role}
           </div>
-          <div style={{ fontSize: 30, color: "#a3a3a3", marginTop: 32, maxWidth: 900 }}>
+          <div style={{ fontSize: 30, color: "#98a6ac", marginTop: 32, maxWidth: 900 }}>
             {profile.tagline}
           </div>
         </div>
 
-        {/* Bawah: garisan emerald sebagai aksen */}
-        <div style={{ width: 120, height: 6, borderRadius: 3, background: "#10b981" }} />
+        {/* Bawah: garisan accent sebagai aksen */}
+        <div style={{ width: 120, height: 6, borderRadius: 3, background: "#7299a7" }} />
       </div>
     ),
     {

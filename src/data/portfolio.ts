@@ -1,3 +1,7 @@
+import type { StaticImageData } from "next/image";
+import smkpbLogo from "@/assets/logos/smkpb.png";
+import uitmLogo from "@/assets/logos/uitm.png";
+
 // Semua content portfolio ada kat sini.
 // Nak update website? Edit file ni je — component akan baca dari sini.
 
@@ -22,6 +26,7 @@ export type Education = {
   qualification: string;
   institution: string;
   year: string;
+  logo?: StaticImageData; // ikon kecil (optional). Letak gambar dalam src/assets/logos
 };
 
 // URL website live. Digunakan untuk link preview (OG image) — kalau tukar domain, tukar sini.
@@ -30,11 +35,14 @@ export const siteUrl = "https://mahmud-portfolio-site.vercel.app";
 export const profile = {
   name: "Mahmud Sayuti",
   fullName: "Mahmud Sayuti Bin Mustarim",
-  role: "Frontend Developer",
+  // Tajuk umum (Hero, tab browser, OG image). Jawatan RASMI kekal dalam "experience" di bawah
+  role: "Software Engineer",
+  // Badge "Available for work" kat Hero. Tukar false bila dah tak cari kerja / projek
+  available: true,
   tagline:
-    "Building modern web experiences with Next.js, Tailwind, and a healthy dose of AI.",
+    "Focused on the frontend — building modern web experiences with Next.js, Tailwind, and a healthy dose of AI.",
   about: [
-    "Hi, I'm Mahmud, a frontend developer who enjoys turning ideas into clean, responsive websites. I work mainly with Next.js, React, and Tailwind CSS, with some experience connecting apps to Supabase on the backend.",
+    "Hi, I'm Mahmud, a software engineer with a passion for the frontend. I enjoy turning ideas into clean, responsive websites. I work mainly with Next.js, React, and Tailwind CSS, with some experience connecting apps to Supabase on the backend.",
     "I'm a big believer in using AI tools to work smarter: they help me prototype quickly, learn new tech faster, and spend more time on what matters — building things people actually enjoy using.",
     "Currently, I'm a Frontend Developer at GrowthOps Asia, and I'm always looking to sharpen my skills and take on new challenges.",
   ],
@@ -43,7 +51,7 @@ export const profile = {
 export const skills: Record<string, string[]> = {
   Frontend: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS"],
   "Backend & Data": ["Next.js API Routes", "Supabase"],
-  "CMS": ["Payload CMS", "Adobe Experience Manager (AEM)"],
+  "CMS": ["Payload CMS", "Adobe AEM"],
   "Tools & Deploy": ["Git", "GitHub", "VS Code", "Vercel", "Netlify", "AI coding tools"],
 };
 
@@ -96,16 +104,19 @@ export const education: Education[] = [
     qualification: "Bachelor of Computer Science",
     institution: "Universiti Teknologi MARA (UiTM)",
     year: "2025",
+    logo: uitmLogo,
   },
   {
     qualification: "Diploma in Computer Science",
     institution: "Universiti Teknologi MARA (UiTM)",
     year: "2020",
+    logo: uitmLogo,
   },
   {
     qualification: "Sijil Pelajaran Malaysia (SPM)",
     institution: "SMK Pekan Baru, Muar",
     year: "2015",
+    logo: smkpbLogo,
   },
 ];
 
@@ -123,5 +134,7 @@ export const contact = {
   email: "starmahmud82@gmail.com",
   linkedin: "https://www.linkedin.com/in/mahmud-sayuti/",
   github: "https://github.com/mahmud9698",
-  cv: null as string | null, // nanti letak "/cv.pdf" dalam folder public
+  // Butang "Download CV" keluar automatik bila ni bukan null.
+  // Cara: letak fail PDF kat public/cv.pdf, lepas tu tukar jadi "/cv.pdf"
+  cv: null as string | null,
 };

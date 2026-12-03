@@ -1,6 +1,7 @@
 import { contact } from "@/data/portfolio";
 import Section from "./Section";
-import { GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
+import CopyEmailButton from "./CopyEmailButton";
+import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
 
 // Link sosial: senang tambah (cth: Twitter/X, Dribbble) — tambah satu baris je
 const socials = [
@@ -20,14 +21,30 @@ export default function Contact() {
           My inbox is always open — I&apos;ll get back to you as soon as I can.
         </p>
 
-        {/* mailto: = buka app email user dengan alamat dah terisi */}
-        <a
-          href={`mailto:${contact.email}`}
-          className="mt-10 inline-flex items-center gap-2 rounded-lg bg-accent px-8 py-4 font-medium text-background transition-colors hover:bg-accent-hover"
-        >
-          <MailIcon />
-          Say Hello
-        </a>
+        <div className="mt-10 flex flex-wrap justify-center gap-4">
+          {/* mailto: = buka app email user dengan alamat dah terisi */}
+          <a
+            href={`mailto:${contact.email}`}
+            className="inline-flex items-center gap-2 rounded-lg bg-accent px-8 py-4 font-medium text-background transition-colors hover:bg-accent-hover"
+          >
+            <MailIcon />
+            Say Hello
+          </a>
+          {/* (8) Ramai guna Gmail web, mailto tak buka apa-apa. Copy = selamat */}
+          <CopyEmailButton email={contact.email} />
+        </div>
+
+        {/* (11) CV: keluar automatik bila contact.cv di-set */}
+        {contact.cv && (
+          <a
+            href={contact.cv}
+            download
+            className="mt-6 inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent"
+          >
+            <DownloadIcon className="size-4" />
+            Download my CV
+          </a>
+        )}
 
         <ul className="mt-10 flex justify-center gap-6">
           {socials.map(({ label, href, Icon }) => (

@@ -10,17 +10,16 @@ export default function Experience() {
           <TimelineItem
             key={`${job.company}-${job.period}`}
             period={job.period}
-            title={
-              <>
-                {job.role} <span className="text-accent">@ {job.company}</span>
-              </>
-            }
+            title={job.role}
+            subtitle={job.company}
           >
-            <ul className="mt-4 space-y-2 text-muted">
+            <ul className="mt-5 space-y-2 border-t border-border pt-5 text-muted">
               {job.points.map((point) => (
-                // flex + "▹" = bullet custom warna emerald
+                // flex + "▹" = bullet custom warna accent
                 <li key={point} className="flex gap-3 leading-relaxed">
-                  <span className="text-accent" aria-hidden>▹</span>
+                  <span className="text-accent" aria-hidden>
+                    ▹
+                  </span>
                   <span>{point}</span>
                 </li>
               ))}

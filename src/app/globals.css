@@ -7,15 +7,21 @@
   jadi bila tukar theme / dark mode, component tak perlu diubah.
 */
 
+/*
+  Palette BIRU KELABU (steel blue), berasaskan #7299a7.
+  Warna neutral (background, surface, border, text) pun dicampur SEDIKIT biru,
+  supaya semua warna nampak "satu keluarga" (bukan kelabu biasa + biru).
+*/
+
 /* Light mode (default) */
 :root {
   --background: #ffffff;
-  --foreground: #171717;   /* text utama */
-  --muted: #737373;        /* text kedua: description, tarikh */
-  --surface: #f5f5f5;      /* background card */
-  --border: #e5e5e5;       /* garisan & border card */
-  --accent: #047857;       /* emerald-700: link, button, highlight */
-  --accent-hover: #065f46; /* emerald-800 */
+  --foreground: #141c20;   /* text utama: hampir hitam, sedikit biru */
+  --muted: #5f6b70;        /* text kedua: description, tarikh */
+  --surface: #f2f5f7;      /* background card */
+  --border: #dde5e9;       /* garisan & border card */
+  --accent: #4b707e;       /* #7299a7 versi gelap: atas putih, #7299a7 asal terlalu pudar untuk text (3.1:1) */
+  --accent-hover: #3a5865; /* lebih gelap bila hover */
 }
 
 /*
@@ -24,13 +30,14 @@
   dan button ThemeToggle bila user klik.
 */
 [data-theme="dark"] {
-  --background: #0a0a0a;
-  --foreground: #ededed;
-  --muted: #a3a3a3;
-  --surface: #171717;
-  --border: #262626;
-  --accent: #10b981;       /* emerald-500: lebih terang supaya nampak atas gelap */
-  --accent-hover: #34d399; /* emerald-400 */
+  --background: #080b0d;
+  --foreground: #e6ecef;
+  --muted: #98a6ac;
+  --surface: #10161a;
+  --border: #1d272c;
+  /* Dark mode guna #7299a7 TERUS (contrast 6.4:1 atas gelap, senang baca) */
+  --accent: #7299a7;
+  --accent-hover: #9bbac5;
   color-scheme: dark;      /* scrollbar & form browser pun jadi gelap */
 }
 
@@ -104,6 +111,103 @@ body {
   transition: background-color 0.2s, color 0.2s; /* tukar theme secara lembut */
 }
 
+/* (6) Text yang di-block (highlight) jadi accent */
+::selection {
+  background-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--foreground);
+}
+
+/* (7) Focus ring: hanya keluar bila guna KEYBOARD (Tab), bukan bila klik mouse.
+   :focus-visible = browser sendiri tentukan bila ring patut nampak */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* =========================================================================
+   (3) TUKAR THEME: bulatan "merebak" dari butang toggle (View Transitions API)
+   Browser ambil "gambar" page lama & baru. ThemeToggle.tsx animate clip-path
+   page baru dari bulatan kecil → penuh skrin. Kat sini kita matikan animasi
+   fade default browser supaya hanya bulatan je yang nampak.
+   ========================================================================= */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* Masa tukar theme: matikan CSS transition (warna body dll) supaya "gambar"
+   page baru terus warna akhir, bukan separuh jalan */
+.theme-switching,
+.theme-switching * {
+  transition: none !important;
+}
+
+/* =========================================================================
+   (4) SCROLL PROGRESS BAR bawah navbar (scroll-driven, takde JavaScript)
+   scaleX 0 → 1 ikut berapa jauh page dah di-scroll
+   ========================================================================= */
+.scroll-progress {
+  transform-origin: left;
+  transform: scaleX(0);
+  display: none; /* browser tak support = sorok terus */
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    animation: grow-x linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes grow-x {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* =========================================================================
+   STICKER LOGO (Timeline.tsx): senget macam ditampal tangan.
+   Card ganjil senget ke kiri, card genap senget ke kanan = nampak natural,
+   bukan tersusun kaku. Hover card = sticker jadi lurus & besar sikit.
+   ========================================================================= */
+.sticker {
+  rotate: -10deg;
+  transition: rotate 0.3s, scale 0.3s;
+}
+li:nth-child(even) > * > .sticker {
+  rotate: 8deg;
+}
+.group:hover > .sticker {
+  rotate: 0deg;
+  scale: 1.1;
+}
+
+/* =========================================================================
+   (2) SPOTLIGHT CARD: cahaya accent ikut mouse atas card project.
+   --x/--y di-set oleh SpotlightCard.tsx (kedudukan mouse DALAM card)
+   ========================================================================= */
+.card-spotlight {
+  position: relative;
+  isolation: isolate; /* ::before kekal di belakang content card */
+}
+.card-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    300px circle at var(--x, 50%) var(--y, 50%),
+    color-mix(in srgb, var(--accent) 12%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.card-spotlight:hover::before {
+  opacity: 1;
+}
+
 /* =========================================================================
    NAVBAR: transparent kat atas page, jadi "kaca" bila scroll
    ========================================================================= */
@@ -139,76 +243,29 @@ body {
   animation: none;
 }
 
-/* =========================================================================
-   GRID BACKGROUND (Background.tsx) — melekat pada skrin (fixed)
-   ========================================================================= */
-:root {
-  --grid-size: 64px; /* saiz satu petak. Tukar sini, semua (garis & petak bercahaya) ikut */
-  /* warna garis = warna text 10% → gelap dlm light mode, terang dlm dark mode */
-  --grid-line: color-mix(in srgb, var(--foreground) 10%, transparent);
-  /* warna garis bila disuluh mouse = emerald */
-  --grid-glow: color-mix(in srgb, var(--accent) 70%, transparent);
+/* Cursor terminal berkelip kat logo navbar (steps = on/off terus, bukan fade) */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cursor-blink {
+    animation: blink 1.1s steps(1) infinite;
+  }
 }
 
-/* Corak grid: 2 linear-gradient (garis menegak + melintang), ulang setiap --grid-size */
-.grid-lines,
-.grid-spotlight {
-  background-image:
-    linear-gradient(to right, var(--line-color) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--line-color) 1px, transparent 1px);
-  background-size: var(--grid-size) var(--grid-size);
-}
-.grid-lines {
-  --line-color: var(--grid-line);
-}
+/* =========================================================================
+   BACKGROUND (Background.tsx + Constellation.tsx) — melekat pada skrin (fixed)
+   ========================================================================= */
 
 /* Pudar: jelas kat atas-tengah, hilang perlahan ke tepi & ke bawah.
    mask = "pemadam": hitam = nampak, transparent = hilang */
-.grid-fade {
+.bg-fade {
   mask-image: radial-gradient(ellipse 110% 110% at 50% 0%, #000 45%, transparent 100%);
 }
 
-/* 1. SPOTLIGHT: grid emerald yang cuma nampak dalam bulatan sekeliling mouse.
-   --mx/--my di-update oleh GridSpotlight.tsx bila mouse bergerak */
-.grid-spotlight {
-  --line-color: var(--grid-glow);
-  mask-image: radial-gradient(
-    circle 200px at var(--mx, -999px) var(--my, -999px),
-    #000,
-    transparent
-  );
-  opacity: 0;
-  transition: opacity 0.4s;
-}
-.grid-spotlight[data-active] {
-  opacity: 1;
-}
-@media (hover: none) {
-  /* phone/tablet takde mouse: tak perlu spotlight */
-  .grid-spotlight {
-    display: none;
-  }
-}
-
-/* 2. PETAK BERCAHAYA: berdenyut perlahan */
-.grid-cell {
-  position: absolute;
-  width: calc(var(--grid-size) - 1px);
-  height: calc(var(--grid-size) - 1px);
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-  opacity: 0.6; /* default kalau user set reduce motion: statik */
-}
-@keyframes cell-pulse {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-/* 3. BEAM: garisan cahaya bawah navbar, dengan kilauan bergerak */
+/* BEAM: garisan cahaya bawah navbar, dengan kilauan bergerak */
 .beam {
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--accent), transparent);
@@ -234,10 +291,6 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .grid-cell {
-    opacity: 0;
-    animation: cell-pulse 6s ease-in-out infinite;
-  }
   .beam::after {
     opacity: 1;
     animation: shimmer 8s linear infinite;

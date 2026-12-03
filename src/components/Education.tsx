@@ -7,9 +7,13 @@ export default function Education() {
     <Section id="education" title="Education">
       <Timeline>
         {education.map((edu) => (
-          <TimelineItem key={edu.qualification} period={edu.year} title={edu.qualification}>
-            <p className="mt-1 text-accent">{edu.institution}</p>
-          </TimelineItem>
+          <TimelineItem
+            key={edu.qualification}
+            period={edu.year}
+            title={edu.qualification}
+            subtitle={edu.institution}
+            logo={edu.logo}
+          />
         ))}
       </Timeline>
     </Section>

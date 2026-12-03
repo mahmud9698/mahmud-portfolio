@@ -16,7 +16,7 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#047857",
+          background: "#7299a7",
         }}
       >
         {/* "M" yang sama macam icon.svg, dibesarkan */}

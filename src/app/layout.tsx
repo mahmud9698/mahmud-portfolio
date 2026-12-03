@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { profile, siteUrl } from "@/data/portfolio";
 import { themeScript } from "@/lib/theme";
+import BackToTop from "@/components/BackToTop";
 import Background from "@/components/Background";
 import "./globals.css";
 
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col font-sans">
         <Background />
+        <BackToTop />
         {children}
       </body>
     </html>
