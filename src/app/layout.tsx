@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { profile, siteUrl } from "@/data/portfolio";
 import { themeScript } from "@/lib/theme";
+import Background from "@/components/Background";
 import "./globals.css";
 
 // Font: Next.js download & host sendiri (laju, takde layout shift)
@@ -43,7 +44,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        <Background />
+        {children}
+      </body>
     </html>
   );
 }

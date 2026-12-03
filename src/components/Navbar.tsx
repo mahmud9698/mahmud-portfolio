@@ -5,8 +5,8 @@ import ThemeToggle from "./ThemeToggle";
 export default function Navbar() {
   return (
     // sticky top-0 = navbar melekat kat atas bila scroll
-    // backdrop-blur = background belakang navbar jadi kabur (nampak premium sikit)
-    <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur">
+    // nav-glass (globals.css) = transparent kat atas page, jadi kaca kabur bila scroll
+    <header className="nav-glass sticky top-0 z-50 border-b">
       <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
         <a href="#top" className="font-semibold tracking-tight">
           {profile.name}

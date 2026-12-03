@@ -44,11 +44,14 @@ export default function MobileMenu() {
       </button>
 
       {/* Panel menu: muncul di bawah navbar.
-          absolute = ikut kedudukan <header> (sticky), jadi dia sentiasa melekat bawah navbar */}
+          absolute = ikut kedudukan <header> (sticky), jadi dia sentiasa melekat bawah navbar.
+          bg-background (solid) = content page tak tembus (elak text bertindih).
+          grid-lines = lukis grid yang SAMA atas panel. Panel mula tepat 64px dari atas skrin
+          & petak pun 64px, jadi garisan sejajar dengan grid page: nampak "bersambung". */}
       {open && (
         <nav
           id="mobile-menu"
-          className="absolute inset-x-0 top-16 border-b border-border bg-background px-6 py-4 shadow-lg"
+          className="grid-lines absolute inset-x-0 top-16 border-b border-border bg-background px-6 py-4 shadow-lg"
         >
           <ul className="flex flex-col">
             {navLinks.map((link) => (

@@ -99,7 +99,147 @@ html {
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
   transition: background-color 0.2s, color 0.2s; /* tukar theme secara lembut */
+}
+
+/* =========================================================================
+   NAVBAR: transparent kat atas page, jadi "kaca" bila scroll
+   ========================================================================= */
+.nav-glass {
+  /* Keadaan "kaca" (bila dah scroll / menu phone terbuka) */
+  background-color: color-mix(in srgb, var(--background) 70%, transparent);
+  backdrop-filter: blur(12px);
+  border-color: var(--border);
+}
+
+/* Scroll-driven: animation-timeline: scroll() = animasi ikut kedudukan scroll page.
+   0px → 80px scroll: dari transparent penuh → kaca. Takde JavaScript.
+   Browser lama yang tak support? Navbar terus guna keadaan "kaca" di atas. */
+@supports (animation-timeline: scroll()) {
+  .nav-glass {
+    animation: nav-solidify linear both;
+    animation-timeline: scroll();
+    animation-range: 0 80px;
+  }
+}
+@keyframes nav-solidify {
+  /* Cuma "from": "to" = nilai biasa .nav-glass di atas */
+  from {
+    background-color: transparent;
+    backdrop-filter: blur(0);
+    border-color: transparent;
+  }
+}
+
+/* Menu phone terbuka (:has = "header yang ADA butang menu dengan aria-expanded=true"):
+   matikan animasi → navbar terus jadi kaca walaupun kat atas page */
+.nav-glass:has([aria-expanded="true"]) {
+  animation: none;
+}
+
+/* =========================================================================
+   GRID BACKGROUND (Background.tsx) — melekat pada skrin (fixed)
+   ========================================================================= */
+:root {
+  --grid-size: 64px; /* saiz satu petak. Tukar sini, semua (garis & petak bercahaya) ikut */
+  /* warna garis = warna text 10% → gelap dlm light mode, terang dlm dark mode */
+  --grid-line: color-mix(in srgb, var(--foreground) 10%, transparent);
+  /* warna garis bila disuluh mouse = emerald */
+  --grid-glow: color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+/* Corak grid: 2 linear-gradient (garis menegak + melintang), ulang setiap --grid-size */
+.grid-lines,
+.grid-spotlight {
+  background-image:
+    linear-gradient(to right, var(--line-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line-color) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+}
+.grid-lines {
+  --line-color: var(--grid-line);
+}
+
+/* Pudar: jelas kat atas-tengah, hilang perlahan ke tepi & ke bawah.
+   mask = "pemadam": hitam = nampak, transparent = hilang */
+.grid-fade {
+  mask-image: radial-gradient(ellipse 110% 110% at 50% 0%, #000 45%, transparent 100%);
+}
+
+/* 1. SPOTLIGHT: grid emerald yang cuma nampak dalam bulatan sekeliling mouse.
+   --mx/--my di-update oleh GridSpotlight.tsx bila mouse bergerak */
+.grid-spotlight {
+  --line-color: var(--grid-glow);
+  mask-image: radial-gradient(
+    circle 200px at var(--mx, -999px) var(--my, -999px),
+    #000,
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.grid-spotlight[data-active] {
+  opacity: 1;
+}
+@media (hover: none) {
+  /* phone/tablet takde mouse: tak perlu spotlight */
+  .grid-spotlight {
+    display: none;
+  }
+}
+
+/* 2. PETAK BERCAHAYA: berdenyut perlahan */
+.grid-cell {
+  position: absolute;
+  width: calc(var(--grid-size) - 1px);
+  height: calc(var(--grid-size) - 1px);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  opacity: 0.6; /* default kalau user set reduce motion: statik */
+}
+@keyframes cell-pulse {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* 3. BEAM: garisan cahaya bawah navbar, dengan kilauan bergerak */
+.beam {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.6;
+}
+.beam::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 15%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-hover), transparent);
+  opacity: 0; /* sorok kalau reduce motion */
+}
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(800%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .grid-cell {
+    opacity: 0;
+    animation: cell-pulse 6s ease-in-out infinite;
+  }
+  .beam::after {
+    opacity: 1;
+    animation: shimmer 8s linear infinite;
+  }
 }
