@@ -2,8 +2,8 @@ import type { StaticImageData } from "next/image";
 import smkpbLogo from "@/assets/logos/smkpb.png";
 import uitmLogo from "@/assets/logos/uitm.png";
 
-// Semua content portfolio ada kat sini.
-// Nak update website? Edit file ni je — component akan baca dari sini.
+// All portfolio content lives here.
+// Want to update the website? Just edit this file — the components read from it.
 
 export type Project = {
   title: string;
@@ -26,18 +26,18 @@ export type Education = {
   qualification: string;
   institution: string;
   year: string;
-  logo?: StaticImageData; // ikon kecil (optional). Letak gambar dalam src/assets/logos
+  logo?: StaticImageData; // small icon (optional). Put the image in src/assets/logos
 };
 
-// URL website live. Digunakan untuk link preview (OG image) — kalau tukar domain, tukar sini.
+// Live website URL. Used for link previews (OG image) — if the domain changes, update it here.
 export const siteUrl = "https://mahmud-portfolio-site.vercel.app";
 
 export const profile = {
   name: "Mahmud Sayuti",
   fullName: "Mahmud Sayuti Bin Mustarim",
-  // Tajuk umum (Hero, tab browser, OG image). Jawatan RASMI kekal dalam "experience" di bawah
+  // General title (Hero, browser tab, OG image). The OFFICIAL job title stays in "experience" below
   role: "Software Engineer",
-  // Badge "Available for work" kat Hero. Tukar false bila dah tak cari kerja / projek
+  // "Available for work" badge in the Hero. Set to false when no longer looking for work / projects
   available: true,
   tagline:
     "Focused on the frontend — building modern web experiences with Next.js, Tailwind, and a healthy dose of AI.",
@@ -95,7 +95,7 @@ export const projects: Project[] = [
     description:
       "This website — a minimal, responsive portfolio with dark mode, built from scratch.",
     tech: ["Next.js", "React", "Tailwind CSS", "TypeScript"],
-    github: "https://github.com/mahmud9698", // TODO: tukar ke link repo bila dah push
+    github: "https://github.com/mahmud9698", // TODO: change to the repo link once pushed
   },
 ];
 
@@ -120,8 +120,8 @@ export const education: Education[] = [
   },
 ];
 
-// Link navbar (desktop & menu phone guna senarai yang sama).
-// href "#about" = scroll ke element yang ada id="about"
+// Navbar links (desktop and the mobile menu share the same list).
+// href "#about" = scroll to the element with id="about"
 export const navLinks = [
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
@@ -134,7 +134,12 @@ export const contact = {
   email: "starmahmud82@gmail.com",
   linkedin: "https://www.linkedin.com/in/mahmud-sayuti/",
   github: "https://github.com/mahmud9698",
-  // Butang "Download CV" keluar automatik bila ni bukan null.
-  // Cara: letak fail PDF kat public/cv.pdf, lepas tu tukar jadi "/cv.pdf"
+  // WhatsApp username (without @). The link becomes wa.me/mahmudsayuti → phone number stays hidden.
+  // If the username link doesn't work for others, switch to a number: "60123456789"
+  whatsapp: "mahmudsayuti",
+  // Pre-filled message when someone opens the WhatsApp chat (they can still edit it before sending)
+  whatsappMessage: "Whats up Bangmud? ada baik-baik ka?",
+  // The "Download CV" button appears automatically when this isn't null.
+  // How: put the PDF at public/cv.pdf, then change this to "/cv.pdf"
   cv: null as string | null,
 };
