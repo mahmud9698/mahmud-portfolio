@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mahmud Sayuti — Portfolio
+
+Personal portfolio website showcasing my experience, projects and contact details.
+
+**Live site:** https://mahmud-portfolio-site.vercel.app
+
+## Tech Stack
+
+- [Next.js 16](https://nextjs.org) (App Router) with React 19
+- [Tailwind CSS 4](https://tailwindcss.com)
+- TypeScript
+- Hosted on [Vercel](https://vercel.com)
+
+## Features
+
+- **Works on any screen.** The layout adjusts for phones, tablets and desktops.
+- **Dark and light mode.** Follows your device setting by default and remembers your choice.
+- **Animated background.** Floating dots that connect and react to your mouse.
+- **Smooth scrolling effects.** The navbar turns see-through, a bar shows how far you've read, and sections fade in as you scroll.
+- **Easy navigation.** The menu highlights the section you're currently viewing.
+- **Simple contact.** Reach me by email, WhatsApp or LinkedIn in one click.
+- **Comfortable for everyone.** If a visitor has "Reduce Motion" turned on in their phone or computer settings, the site switches off its animations automatically.
 
 ## Getting Started
 
-First, run the development server:
+Requirements: Node.js 20 or later.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site runs at http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command         | Description              |
+| --------------- | ------------------------ |
+| `npm run dev`   | Start the dev server     |
+| `npm run build` | Create a production build |
+| `npm run start` | Run the production build |
+| `npm run lint`  | Run ESLint               |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+```
+src/
+├── app/          Layout, main page, 404 page, favicon and social preview image
+├── components/   Page sections (Hero, About, Projects, etc.) and shared UI
+├── data/         portfolio.ts — all site content
+└── lib/          Hooks for theme, scroll tracking and canvas animation
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Updating Content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+All text, links, work experience and projects are stored in `src/data/portfolio.ts`, so content changes only need that one file.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Theme colours are defined as CSS variables in `src/app/globals.css`.
 
-## Deploy on Vercel
+## Contact
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Mahmud Sayuti — starmahmud82@gmail.com · [LinkedIn](https://www.linkedin.com/in/mahmud-sayuti/)
