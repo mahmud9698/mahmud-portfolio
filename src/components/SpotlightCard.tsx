@@ -1,16 +1,16 @@
-"use client"; // Dengar pergerakan mouse, jadi Client Component
+"use client"; // Listens to mouse movement, so it's a Client Component
 
 /*
-  Card standard website ni: bg-surface + border + cahaya accent ikut mouse.
-  Semua section (About, Skills, Experience, Education, Projects) guna card yang sama
-  supaya design konsisten. Tukar rupa card? Tukar kat sini je.
+  The site's standard card: bg-surface + border + an accent glow that follows the mouse.
+  Every section (About, Skills, Experience, Education, Projects) uses the same card
+  for a consistent design. Want to change how cards look? Just change it here.
 
-  Kita cuma set --x/--y (kedudukan mouse DALAM card); CSS .card-spotlight lukis cahaya.
-  Content card (children) masih boleh jadi Server Component — "use client" tak "berjangkit"
-  pada children yang dihantar dari luar.
+  We only set --x/--y (the mouse position INSIDE the card); the .card-spotlight CSS draws the glow.
+  The card's content (children) can still be Server Components — "use client" doesn't "spread"
+  to children passed in from outside.
 */
 type SpotlightCardProps = {
-  as?: "li" | "div" | "article"; // tag HTML (li dalam senarai, div/article untuk yang lain)
+  as?: "li" | "div" | "article"; // HTML tag (li inside lists, div/article elsewhere)
   className?: string;
   children: React.ReactNode;
 };

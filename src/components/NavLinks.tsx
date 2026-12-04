@@ -1,11 +1,11 @@
-"use client"; // Perlu tahu kedudukan scroll (browser), jadi Client Component
+"use client"; // Needs the (browser) scroll position, so it's a Client Component
 
 import { navLinks } from "@/data/portfolio";
 import { useActiveSection } from "@/lib/useActiveSection";
 
 const ids = navLinks.map((link) => link.href.slice(1)); // "#about" -> "about"
 
-// Link navbar desktop. Link section yang tengah dibaca jadi accent.
+// Desktop navbar links. The link for the section currently being read turns accent.
 export default function NavLinks() {
   const active = useActiveSection(ids);
 
@@ -17,7 +17,7 @@ export default function NavLinks() {
           <li key={link.href}>
             <a
               href={link.href}
-              // aria-current = bagitahu screen reader "ni lokasi sekarang"
+              // aria-current = tells screen readers "this is the current location"
               aria-current={isActive ? "location" : undefined}
               className={`transition-colors ${
                 isActive ? "text-accent" : "text-muted hover:text-foreground"

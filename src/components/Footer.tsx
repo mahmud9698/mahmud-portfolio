@@ -1,7 +1,7 @@
 import { profile } from "@/data/portfolio";
 
-// Next.js 16 (cacheComponents) tak bagi baca masa (new Date) terus dalam Server Component,
-// sebab page ni di-prerender. "use cache" = kira tahun masa build/cache, lepas tu simpan.
+// Next.js 16 (cacheComponents) doesn't allow reading the current time (new Date) directly in a
+// Server Component, because this page is prerendered. "use cache" = compute the year at build/cache time, then store it.
 async function CurrentYear() {
   "use cache";
   return <>{new Date().getFullYear()}</>;
@@ -10,7 +10,7 @@ async function CurrentYear() {
 export default function Footer() {
   return (
     <footer className="border-t border-border">
-      {/* "Back to top" dah pindah ke butang terapung (BackToTop.tsx) */}
+      {/* "Back to top" has moved to a floating button (BackToTop.tsx) */}
       <div className="mx-auto max-w-5xl px-6 py-8 text-center text-sm text-muted">
         <p>
           © <CurrentYear /> {profile.name}. All rights reserved.

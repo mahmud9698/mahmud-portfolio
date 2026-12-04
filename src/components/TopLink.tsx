@@ -3,14 +3,14 @@
 import type { ComponentProps } from "react";
 
 /*
-  Link "ke atas" yang TAK tambah #top kat URL.
+  A "back to top" link that does NOT add #top to the URL.
 
-  <a href="#top"> biasa: browser scroll ke atas TAPI URL jadi .../#top.
-  Sini kita "pintas" klik tu (preventDefault), scroll sendiri guna JS, dan bersihkan
-  sebarang #hash dalam URL (contoh #about dari klik navbar) guna history.replaceState,
-  yang tukar URL tanpa reload & tanpa tambah entry baru dalam butang Back browser.
+  A plain <a href="#top">: the browser scrolls up BUT the URL becomes .../#top.
+  Here we "intercept" the click (preventDefault), scroll ourselves with JS, and clear
+  any #hash from the URL (e.g. #about from a navbar click) using history.replaceState,
+  which changes the URL without reloading & without adding a new entry to the browser's Back button.
 
-  href="#top" tetap ada sebagai backup: kalau JS belum load/gagal, link masih berfungsi.
+  href="#top" stays as a fallback: if JS hasn't loaded or fails, the link still works.
 */
 export default function TopLink({ onClick, ...props }: ComponentProps<"a">) {
   return (
@@ -19,7 +19,7 @@ export default function TopLink({ onClick, ...props }: ComponentProps<"a">) {
       {...props}
       onClick={(e) => {
         onClick?.(e);
-        // Ctrl/Cmd+klik (buka tab baru) atau klik tengah: biar browser buat kerja biasa
+        // Ctrl/Cmd+click (open in new tab) or middle click: let the browser handle it normally
         if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
         e.preventDefault();
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;

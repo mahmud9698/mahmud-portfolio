@@ -3,7 +3,7 @@ import Section from "./Section";
 import SpotlightCard from "./SpotlightCard";
 import { CodeIcon, DatabaseIcon, LayersIcon, WrenchIcon } from "./icons";
 
-// Ikon untuk setiap kategori skills. Kategori baru takde ikon? Guna CodeIcon.
+// Icon for each skills category. New category with no icon? Falls back to CodeIcon.
 const skillIcons: Record<string, typeof CodeIcon> = {
   Frontend: CodeIcon,
   "Backend & Data": DatabaseIcon,
@@ -11,7 +11,7 @@ const skillIcons: Record<string, typeof CodeIcon> = {
   "Tools & Deploy": WrenchIcon,
 };
 
-// "Quick facts": diambil terus dari data, jadi update portfolio.ts = facts pun ikut
+// "Quick facts": pulled straight from the data, so updating portfolio.ts updates the facts too
 const current = experience[0];
 const latestEdu = education[0];
 const facts = [
@@ -23,13 +23,13 @@ const facts = [
 export default function About() {
   return (
     <Section id="about" title="About Me">
-      {/* BENTO: card cerita (2/3) + card quick facts (1/3). Phone: atas-bawah */}
+      {/* BENTO: story card (2/3) + quick facts card (1/3). Phone: stacked */}
       <div className="grid gap-6 md:grid-cols-3">
         <SpotlightCard as="article" className="reveal md:col-span-2 md:p-8">
           <p className="mb-4 font-mono text-xs text-muted">~/about-me</p>
           <div className="space-y-4 leading-relaxed text-muted">
             {profile.about.map((paragraph, i) => (
-              // Perenggan pertama = "lead": besar sikit & warna utama, supaya ada hierarki
+              // First paragraph = "lead": slightly larger & in the main colour, to create hierarchy
               <p key={paragraph} className={i === 0 ? "text-lg text-foreground" : ""}>
                 {paragraph}
               </p>
@@ -39,7 +39,7 @@ export default function About() {
 
         <SpotlightCard as="div" className="reveal flex flex-col">
           <p className="mb-4 font-mono text-xs text-muted">quick-facts</p>
-          {/* <dl> = "description list": pasangan label → nilai (betul dari segi HTML) */}
+          {/* <dl> = "description list": label → value pairs (semantically correct HTML) */}
           <dl className="space-y-4">
             {facts.map((fact) => (
               <div key={fact.label}>
@@ -49,7 +49,7 @@ export default function About() {
             ))}
           </dl>
 
-          {/* Status: mt-auto = tolak ke bawah card */}
+          {/* Status: mt-auto = push it to the bottom of the card */}
           {profile.available && (
             <p className="mt-auto flex items-center gap-2 border-t border-border pt-4 text-sm text-muted">
               <span className="size-2 rounded-full bg-accent" />
@@ -59,16 +59,16 @@ export default function About() {
         </SpotlightCard>
       </div>
 
-      {/* SKILLS: satu card setiap kategori. 1 kolum (phone) → 2 (sm) → 4 (lg) */}
+      {/* SKILLS: one card per category. 1 column (phone) → 2 (sm) → 4 (lg) */}
       <h3 className="reveal mt-16 mb-6 font-mono text-sm text-accent">Skills &amp; Tools</h3>
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {/* Object.entries tukar { Frontend: [...], CMS: [...] }
-            jadi [["Frontend", [...]], ["CMS", [...]]] supaya boleh .map() */}
+        {/* Object.entries turns { Frontend: [...], CMS: [...] }
+            into [["Frontend", [...]], ["CMS", [...]]] so we can .map() over it */}
         {Object.entries(skills).map(([category, items]) => {
           const Icon = skillIcons[category] ?? CodeIcon;
           return (
             <SpotlightCard key={category} className="reveal">
-              {/* Kotak ikon: bertukar jadi accent penuh bila hover card (group-hover) */}
+              {/* Icon box: turns solid accent when the card is hovered (group-hover) */}
               <span className="inline-flex rounded-lg border border-border bg-background p-2 text-accent transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-background">
                 <Icon />
               </span>

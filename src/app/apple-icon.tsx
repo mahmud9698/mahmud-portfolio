@@ -1,14 +1,14 @@
 import { ImageResponse } from "next/og";
 
-// Ikon bila orang "Add to Home Screen" kat iPhone/iPad.
-// Fail ni di-generate jadi PNG masa build (Apple tak support SVG untuk ikon ni).
+// Icon used when someone does "Add to Home Screen" on iPhone/iPad.
+// This file is generated as a PNG at build time (Apple doesn't support SVG for this icon).
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
 export default function AppleIcon() {
   return new ImageResponse(
     (
-      // ImageResponse cuma support flexbox & inline style (bukan Tailwind)
+      // ImageResponse only supports flexbox & inline styles (not Tailwind)
       <div
         style={{
           width: "100%",
@@ -19,7 +19,7 @@ export default function AppleIcon() {
           background: "#7299a7",
         }}
       >
-        {/* "M" yang sama macam icon.svg, dibesarkan */}
+        {/* Same "M" as icon.svg, scaled up */}
         <svg width="120" height="120" viewBox="0 0 32 32">
           <path
             d="M9 23V10l7 8 7-8v13"

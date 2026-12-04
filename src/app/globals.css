@@ -2,32 +2,32 @@
 
 /*
   THEME TOKENS
-  Semua warna website ditentukan kat sini je.
-  Component guna nama "semantic" (bg-background, text-muted, text-accent...)
-  jadi bila tukar theme / dark mode, component tak perlu diubah.
+  Every color on the site is defined here, and only here.
+  Components use "semantic" names (bg-background, text-muted, text-accent...),
+  so switching themes / dark mode never requires changing a component.
 */
 
 /*
-  Palette BIRU KELABU (steel blue), berasaskan #7299a7.
-  Warna neutral (background, surface, border, text) pun dicampur SEDIKIT biru,
-  supaya semua warna nampak "satu keluarga" (bukan kelabu biasa + biru).
+  STEEL BLUE palette, based on #7299a7.
+  The neutrals (background, surface, border, text) are tinted with a LITTLE blue too,
+  so every color looks like "one family" (not plain gray + blue).
 */
 
 /* Light mode (default) */
 :root {
   --background: #ffffff;
-  --foreground: #141c20;   /* text utama: hampir hitam, sedikit biru */
-  --muted: #5f6b70;        /* text kedua: description, tarikh */
-  --surface: #f2f5f7;      /* background card */
-  --border: #dde5e9;       /* garisan & border card */
-  --accent: #4b707e;       /* #7299a7 versi gelap: atas putih, #7299a7 asal terlalu pudar untuk text (3.1:1) */
-  --accent-hover: #3a5865; /* lebih gelap bila hover */
+  --foreground: #141c20;   /* main text: near-black, slightly blue */
+  --muted: #5f6b70;        /* secondary text: descriptions, dates */
+  --surface: #f2f5f7;      /* card background */
+  --border: #dde5e9;       /* dividers & card borders */
+  --accent: #4b707e;       /* darker #7299a7: on white, the original #7299a7 is too faint for text (3.1:1) */
+  --accent-hover: #3a5865; /* darker on hover */
 }
 
 /*
-  Dark mode: aktif bila <html data-theme="dark">.
-  Siapa set attribute tu? Script kecil dalam layout.tsx (ikut pilihan user / setting OS),
-  dan button ThemeToggle bila user klik.
+  Dark mode: active when <html data-theme="dark">.
+  Who sets that attribute? A small script in layout.tsx (based on the user's choice / OS setting),
+  and the ThemeToggle button when the user clicks it.
 */
 [data-theme="dark"] {
   --background: #080b0d;
@@ -35,16 +35,16 @@
   --muted: #98a6ac;
   --surface: #10161a;
   --border: #1d272c;
-  /* Dark mode guna #7299a7 TERUS (contrast 6.4:1 atas gelap, senang baca) */
+  /* Dark mode uses #7299a7 AS IS (6.4:1 contrast on dark, easy to read) */
   --accent: #7299a7;
   --accent-hover: #9bbac5;
-  color-scheme: dark;      /* scrollbar & form browser pun jadi gelap */
+  color-scheme: dark;      /* browser scrollbars & form controls go dark too */
 }
 
-/* Bagi Tailwind faham class "dark:" ikut data-theme (bukan setting OS) */
+/* Make Tailwind's "dark:" classes follow data-theme (not the OS setting) */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Daftar token sebagai Tailwind class: bg-surface, text-muted, border-border, text-accent... */
+/* Register the tokens as Tailwind classes: bg-surface, text-muted, border-border, text-accent... */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -57,21 +57,24 @@
   --font-mono: var(--font-geist-mono);
 }
 
-html {
-  scroll-behavior: smooth; /* klik link navbar -> scroll lembut ke section */
+/* Smooth scrolling when clicking navbar links, but only if the user hasn't enabled "Reduce Motion" */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /*
-  ANIMASI
-  Semua dalam @media (prefers-reduced-motion: no-preference):
-  hanya aktif kalau user TAK set "reduce motion" dalam OS. Yang set tu, content terus nampak.
+  ANIMATIONS
+  All inside @media (prefers-reduced-motion: no-preference):
+  they only run if the user has NOT enabled "reduce motion" in the OS. For those who have, content just shows immediately.
 */
 @keyframes fade-up {
-  /* Guna "transform", BUKAN "translate": Tailwind (cth hover:-translate-y-1) guna property
-     "translate". Kalau animasi pun guna "translate", efek hover card akan terkunci. */
+  /* Use "transform", NOT "translate": Tailwind (e.g. hover:-translate-y-1) uses the
+     "translate" property. If the animation used "translate" too, the card hover effect would get stuck. */
   from {
     opacity: 0;
-    transform: translateY(2rem); /* mula 2rem ke bawah */
+    transform: translateY(2rem); /* start 2rem lower */
   }
   to {
     opacity: 1;
@@ -80,10 +83,10 @@ html {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* .fade-up = animasi sekali masa page load (untuk Hero) */
+  /* .fade-up = one-time animation on page load (for the Hero) */
   .fade-up {
-    /* Tulis satu-satu (bukan shorthand "animation: ...") supaya tak reset animation-delay
-       yang kita set guna class Tailwind [animation-delay:100ms] dalam Hero */
+    /* Set each property separately (not the "animation: ..." shorthand) so we don't reset the
+       animation-delay set with the Tailwind class [animation-delay:100ms] in the Hero */
     animation-name: fade-up;
     animation-duration: 0.7s;
     animation-timing-function: ease-out;
@@ -91,10 +94,10 @@ html {
   }
 
   /*
-    .reveal = animasi ikut SCROLL (scroll-driven animation, CSS je, takde JavaScript).
-    animation-timeline: view() = animasi bergerak ikut kedudukan element dalam skrin.
-    animation-range = mula bila element mula masuk skrin, habis bila dah masuk separuh.
-    @supports = browser lama yang tak support? Takpe, content terus nampak macam biasa.
+    .reveal = SCROLL-based animation (scroll-driven animation, pure CSS, no JavaScript).
+    animation-timeline: view() = the animation progresses with the element's position on screen.
+    animation-range = starts when the element begins entering the screen, ends when it's halfway in.
+    @supports = older browser without support? No problem, content just shows as normal.
   */
   @supports (animation-timeline: view()) {
     .reveal {
@@ -108,17 +111,17 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  transition: background-color 0.2s, color 0.2s; /* tukar theme secara lembut */
+  transition: background-color 0.2s, color 0.2s; /* smooth theme switch */
 }
 
-/* (6) Text yang di-block (highlight) jadi accent */
+/* (6) Selected (highlighted) text uses the accent color */
 ::selection {
   background-color: color-mix(in srgb, var(--accent) 30%, transparent);
   color: var(--foreground);
 }
 
-/* (7) Focus ring: hanya keluar bila guna KEYBOARD (Tab), bukan bila klik mouse.
-   :focus-visible = browser sendiri tentukan bila ring patut nampak */
+/* (7) Focus ring: only shows when using the KEYBOARD (Tab), not on mouse click.
+   :focus-visible = the browser decides when the ring should appear */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -126,31 +129,31 @@ body {
 }
 
 /* =========================================================================
-   (3) TUKAR THEME: bulatan "merebak" dari butang toggle (View Transitions API)
-   Browser ambil "gambar" page lama & baru. ThemeToggle.tsx animate clip-path
-   page baru dari bulatan kecil → penuh skrin. Kat sini kita matikan animasi
-   fade default browser supaya hanya bulatan je yang nampak.
+   (3) THEME SWITCH: a circle "spreading" from the toggle button (View Transitions API)
+   The browser takes a "snapshot" of the old & new page. ThemeToggle.tsx animates the
+   new page's clip-path from a small circle → full screen. Here we turn off the
+   browser's default fade so only the circle is visible.
    ========================================================================= */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
-/* Masa tukar theme: matikan CSS transition (warna body dll) supaya "gambar"
-   page baru terus warna akhir, bukan separuh jalan */
+/* During a theme switch: disable CSS transitions (body colors etc.) so the new page's
+   "snapshot" shows the final colors, not a halfway state */
 .theme-switching,
 .theme-switching * {
   transition: none !important;
 }
 
 /* =========================================================================
-   (4) SCROLL PROGRESS BAR bawah navbar (scroll-driven, takde JavaScript)
-   scaleX 0 → 1 ikut berapa jauh page dah di-scroll
+   (4) SCROLL PROGRESS BAR under the navbar (scroll-driven, no JavaScript)
+   scaleX 0 → 1 based on how far the page has been scrolled
    ========================================================================= */
 .scroll-progress {
   transform-origin: left;
   transform: scaleX(0);
-  display: none; /* browser tak support = sorok terus */
+  display: none; /* unsupported browser = just hide it */
 }
 @supports (animation-timeline: scroll()) {
   .scroll-progress {
@@ -166,9 +169,9 @@ body {
 }
 
 /* =========================================================================
-   STICKER LOGO (Timeline.tsx): senget macam ditampal tangan.
-   Card ganjil senget ke kiri, card genap senget ke kanan = nampak natural,
-   bukan tersusun kaku. Hover card = sticker jadi lurus & besar sikit.
+   STICKER LOGO (Timeline.tsx): tilted like it was stuck on by hand.
+   Odd cards tilt left, even cards tilt right = looks natural,
+   not rigidly aligned. Hovering a card = sticker straightens & grows a bit.
    ========================================================================= */
 .sticker {
   rotate: -10deg;
@@ -183,12 +186,12 @@ li:nth-child(even) > * > .sticker {
 }
 
 /* =========================================================================
-   (2) SPOTLIGHT CARD: cahaya accent ikut mouse atas card project.
-   --x/--y di-set oleh SpotlightCard.tsx (kedudukan mouse DALAM card)
+   (2) SPOTLIGHT CARD: an accent glow that follows the mouse over project cards.
+   --x/--y are set by SpotlightCard.tsx (mouse position INSIDE the card)
    ========================================================================= */
 .card-spotlight {
   position: relative;
-  isolation: isolate; /* ::before kekal di belakang content card */
+  isolation: isolate; /* keeps ::before behind the card content */
 }
 .card-spotlight::before {
   content: "";
@@ -209,18 +212,18 @@ li:nth-child(even) > * > .sticker {
 }
 
 /* =========================================================================
-   NAVBAR: transparent kat atas page, jadi "kaca" bila scroll
+   NAVBAR: transparent at the top of the page, turns to "glass" on scroll
    ========================================================================= */
 .nav-glass {
-  /* Keadaan "kaca" (bila dah scroll / menu phone terbuka) */
+  /* The "glass" state (after scrolling / when the mobile menu is open) */
   background-color: color-mix(in srgb, var(--background) 70%, transparent);
   backdrop-filter: blur(12px);
   border-color: var(--border);
 }
 
-/* Scroll-driven: animation-timeline: scroll() = animasi ikut kedudukan scroll page.
-   0px → 80px scroll: dari transparent penuh → kaca. Takde JavaScript.
-   Browser lama yang tak support? Navbar terus guna keadaan "kaca" di atas. */
+/* Scroll-driven: animation-timeline: scroll() = the animation follows the page's scroll position.
+   0px → 80px of scroll: fully transparent → glass. No JavaScript.
+   Older browser without support? The navbar just uses the "glass" state above. */
 @supports (animation-timeline: scroll()) {
   .nav-glass {
     animation: nav-solidify linear both;
@@ -229,7 +232,7 @@ li:nth-child(even) > * > .sticker {
   }
 }
 @keyframes nav-solidify {
-  /* Cuma "from": "to" = nilai biasa .nav-glass di atas */
+  /* Only "from": "to" = the normal .nav-glass values above */
   from {
     background-color: transparent;
     backdrop-filter: blur(0);
@@ -237,13 +240,13 @@ li:nth-child(even) > * > .sticker {
   }
 }
 
-/* Menu phone terbuka (:has = "header yang ADA butang menu dengan aria-expanded=true"):
-   matikan animasi → navbar terus jadi kaca walaupun kat atas page */
+/* Mobile menu open (:has = "a header that CONTAINS a menu button with aria-expanded=true"):
+   disable the animation → navbar becomes glass right away, even at the top of the page */
 .nav-glass:has([aria-expanded="true"]) {
   animation: none;
 }
 
-/* Cursor terminal berkelip kat logo navbar (steps = on/off terus, bukan fade) */
+/* Blinking terminal cursor on the navbar logo (steps = instant on/off, not a fade) */
 @keyframes blink {
   50% {
     opacity: 0;
@@ -256,16 +259,16 @@ li:nth-child(even) > * > .sticker {
 }
 
 /* =========================================================================
-   BACKGROUND (Background.tsx + Constellation.tsx) — melekat pada skrin (fixed)
+   BACKGROUND (Background.tsx + Constellation.tsx) — pinned to the screen (fixed)
    ========================================================================= */
 
-/* Pudar: jelas kat atas-tengah, hilang perlahan ke tepi & ke bawah.
-   mask = "pemadam": hitam = nampak, transparent = hilang */
+/* Fade: clear at the top-center, slowly fading toward the sides & bottom.
+   mask = "eraser": black = visible, transparent = hidden */
 .bg-fade {
   mask-image: radial-gradient(ellipse 110% 110% at 50% 0%, #000 45%, transparent 100%);
 }
 
-/* BEAM: garisan cahaya bawah navbar, dengan kilauan bergerak */
+/* BEAM: a line of light under the navbar, with a moving shimmer */
 .beam {
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--accent), transparent);
@@ -279,7 +282,7 @@ li:nth-child(even) > * > .sticker {
   width: 15%;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--accent-hover), transparent);
-  opacity: 0; /* sorok kalau reduce motion */
+  opacity: 0; /* hidden if reduce motion is on */
 }
 @keyframes shimmer {
   from {

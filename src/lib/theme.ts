@@ -1,18 +1,18 @@
-// Logic theme dikongsi oleh layout.tsx (script awal) dan ThemeToggle.tsx (button).
+// Theme logic shared by layout.tsx (early script) and ThemeToggle.tsx (button).
 
 export const THEME_KEY = "theme";
 
 /*
-  Script ni run dalam <head> SEBELUM page dilukis:
-  1. Ambil pilihan user dari localStorage (kalau pernah klik toggle)
-  2. Kalau takde, ikut setting OS (prefers-color-scheme)
+  This script runs in <head> BEFORE the page is painted:
+  1. Read the user's choice from localStorage (if they've clicked the toggle before)
+  2. If there is none, follow the OS setting (prefers-color-scheme)
   3. Set <html data-theme="light|dark">
-  Sebab dia run awal, takde "flash" putih bila buka website dalam dark mode.
-  (Ditulis sebagai string sebab dia diletak terus dalam HTML, bukan di-bundle oleh React.)
+  Because it runs early, there's no white "flash" when opening the site in dark mode.
+  (Written as a string because it's inlined straight into the HTML, not bundled by React.)
 */
 export const themeScript = `(function(){try{var t=localStorage.getItem("${THEME_KEY}");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
 
-// Versi TypeScript logic yang sama, untuk guna dalam component
+// TypeScript version of the same logic, for use in components
 export function applyPreferredTheme() {
   let theme = localStorage.getItem(THEME_KEY);
   if (theme !== "light" && theme !== "dark") {

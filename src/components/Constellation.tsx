@@ -1,20 +1,20 @@
 "use client";
 
 /*
-  CONSTELLATION: titik-titik melayang perlahan, bersambung dengan garisan bila dekat.
-  Mouse dekat = titik tertarik sikit ke arah mouse & bersambung dengan garisan accent.
-  Phone takde mouse, tapi titik tetap melayang sendiri.
+  CONSTELLATION: dots drift slowly and connect with lines when close together.
+  Mouse nearby = dots are pulled slightly toward it & connect to it with accent lines.
+  Phones have no mouse, but the dots still drift on their own.
 
-  Diguna 2 tempat: background seluruh page (Background.tsx) & panel menu phone (MobileMenu.tsx).
+  Used in 2 places: the full-page background (Background.tsx) & the mobile menu panel (MobileMenu.tsx).
 */
 
 import { type DrawFactory, useCanvas } from "@/lib/useCanvas";
 
 const TAU = Math.PI * 2;
-const LINK = 130; // jarak maksimum (px) untuk 2 titik bersambung
-const MOUSE_LINK = 180; // jarak maksimum titik ↔ mouse
+const LINK = 130; // max distance (px) for 2 dots to connect
+const MOUSE_LINK = 180; // max distance dot ↔ mouse
 
-// density = berapa px² satu titik. Kecil = lebih padat.
+// density = px² per dot. Smaller = denser.
 function createConstellation(density: number): DrawFactory {
   return () => {
     let ps: { x: number; y: number; vx: number; vy: number }[] = [];
@@ -22,7 +22,7 @@ function createConstellation(density: number): DrawFactory {
     let H = 0;
 
     return ({ ctx, w, h, dt, mouse, colors }) => {
-      // Saiz berubah → tabur semula titik (bilangan ikut luas, maksimum 110 supaya ringan)
+      // Size changed → re-scatter the dots (count based on area, capped at 110 to stay lightweight)
       if (w !== W || h !== H) {
         W = w;
         H = h;
@@ -35,7 +35,7 @@ function createConstellation(density: number): DrawFactory {
         }));
       }
 
-      // 1. Gerakkan titik
+      // 1. Move the dots
       for (const p of ps) {
         if (mouse.active) {
           const dx = mouse.x - p.x;
@@ -46,7 +46,7 @@ function createConstellation(density: number): DrawFactory {
             p.vy += (dy / d) * 18 * dt;
           }
         }
-        // had laju: tak terlalu laju, tak berhenti
+        // speed limits: not too fast, never stopping
         const sp = Math.hypot(p.vx, p.vy);
         if (sp > 22) {
           p.vx *= 22 / sp;
@@ -57,12 +57,12 @@ function createConstellation(density: number): DrawFactory {
         }
         p.x += p.vx * dt;
         p.y += p.vy * dt;
-        // lantun kat tepi
+        // bounce off the edges
         if (p.x < 0 || p.x > w) p.vx *= -1;
         if (p.y < 0 || p.y > h) p.vy *= -1;
       }
 
-      // 2. Garisan antara titik yang dekat (makin dekat, makin jelas)
+      // 2. Lines between nearby dots (the closer, the more visible)
       ctx.lineWidth = 1;
       ctx.strokeStyle = colors.fg;
       for (let i = 0; i < ps.length; i++) {
@@ -78,7 +78,7 @@ function createConstellation(density: number): DrawFactory {
         }
       }
 
-      // 3. Garisan accent dari titik ke mouse
+      // 3. Accent lines from dots to the mouse
       if (mouse.active) {
         ctx.strokeStyle = colors.accent;
         for (const p of ps) {
@@ -93,7 +93,7 @@ function createConstellation(density: number): DrawFactory {
         }
       }
 
-      // 4. Titik
+      // 4. Dots
       ctx.fillStyle = colors.accent;
       ctx.globalAlpha = 0.7;
       for (const p of ps) {
@@ -105,9 +105,9 @@ function createConstellation(density: number): DrawFactory {
   };
 }
 
-// Dicipta sekali (luar component) supaya useCanvas tak restart setiap render
+// Created once (outside the component) so useCanvas doesn't restart on every render
 const page = createConstellation(16000);
-const dense = createConstellation(7000); // ruang kecil (panel menu) perlukan lebih padat
+const dense = createConstellation(7000); // small spaces (menu panel) need a denser layout
 
 export default function Constellation({ dense: isDense = false }: { dense?: boolean }) {
   const ref = useCanvas(isDense ? dense : page);

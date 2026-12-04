@@ -3,17 +3,17 @@
 import { useEffect, useState } from "react";
 
 /*
-  "Scroll spy": pulangkan id section yang tengah dibaca (cth "projects").
+  "Scroll spy": returns the id of the section currently being read (e.g. "projects").
 
-  IntersectionObserver = browser bagitahu kita bila element masuk/keluar skrin
-  (lebih ringan daripada dengar event scroll setiap pixel).
+  IntersectionObserver = the browser tells us when an element enters/leaves the screen
+  (lighter than listening to the scroll event on every pixel).
 
-  rootMargin "-45% 0px -55% 0px" = kita kecilkan "kawasan tengok" jadi satu garisan
-  nipis kat tengah skrin. Section yang lalu garisan tu = section aktif.
+  rootMargin "-45% 0px -55% 0px" = shrinks the "viewing area" to a thin line
+  across the middle of the screen. Whichever section crosses that line = the active section.
 */
 export function useActiveSection(ids: string[]) {
   const [active, setActive] = useState<string | null>(null);
-  const key = ids.join(","); // dependency stabil (array baru setiap render)
+  const key = ids.join(","); // stable dependency (the array is new on every render)
 
   useEffect(() => {
     const sections = key
@@ -31,7 +31,7 @@ export function useActiveSection(ids: string[]) {
     );
     sections.forEach((el) => observer.observe(el));
 
-    // Kat atas sekali (Hero): takde section aktif
+    // At the very top (Hero): no active section
     function onScroll() {
       if (window.scrollY < 100) setActive(null);
     }

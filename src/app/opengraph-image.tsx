@@ -3,19 +3,19 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { profile } from "@/data/portfolio";
 
-// Font Geist (sama macam website). ImageResponse perlukan fail .ttf, bukan font dari next/font.
-// Mula baca sekali je masa module load. Kita simpan PROMISE (takde "await" kat sini):
-// top-level await buat dev server (Turbopack) ingat fail ni takde default export.
+// Geist font (same as the website). ImageResponse needs .ttf files, not fonts from next/font.
+// Start reading them just once, when the module loads. We store the PROMISE (no "await" here):
+// a top-level await makes the dev server (Turbopack) think this file has no default export.
 const fontDir = join(process.cwd(), "src/assets/fonts");
 const fontsPromise = Promise.all([
   readFile(join(fontDir, "Geist-400.ttf")),
   readFile(join(fontDir, "Geist-700.ttf")),
 ]);
 
-// Gambar preview bila link portfolio di-share (LinkedIn, WhatsApp, X, Slack, Discord...).
-// Next.js generate jadi PNG masa build & auto tambah <meta property="og:image">.
+// Preview image shown when the portfolio link is shared (LinkedIn, WhatsApp, X, Slack, Discord...).
+// Next.js generates it as a PNG at build time & automatically adds <meta property="og:image">.
 export const alt = `${profile.name} — ${profile.role}`;
-export const size = { width: 1200, height: 630 }; // saiz standard OG image
+export const size = { width: 1200, height: 630 }; // standard OG image size
 export const contentType = "image/png";
 
 export default async function OpengraphImage() {
@@ -36,7 +36,7 @@ export default async function OpengraphImage() {
           fontFamily: "Geist",
         }}
       >
-        {/* Atas: logo "M" kecil */}
+        {/* Top: small "M" logo */}
         <div
           style={{
             width: 72,
@@ -60,7 +60,7 @@ export default async function OpengraphImage() {
           </svg>
         </div>
 
-        {/* Tengah: nama, role, tagline */}
+        {/* Middle: name, role, tagline */}
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 88, fontWeight: 700, letterSpacing: -2 }}>
             {profile.name}
@@ -73,7 +73,7 @@ export default async function OpengraphImage() {
           </div>
         </div>
 
-        {/* Bawah: garisan accent sebagai aksen */}
+        {/* Bottom: a short accent-coloured line as decoration */}
         <div style={{ width: 120, height: 6, borderRadius: 3, background: "#7299a7" }} />
       </div>
     ),

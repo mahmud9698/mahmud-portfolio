@@ -6,13 +6,13 @@ import { ExternalLinkIcon, GitHubIcon } from "./icons";
 export default function Projects() {
   return (
     <Section id="projects" title="Projects">
-      {/* 1 kolum kat phone, 2 kolum dari md (768px) ke atas */}
+      {/* 1 column on phones, 2 columns from md (768px) up */}
       <ul className="grid gap-6 md:grid-cols-2">
         {projects.map((project) => (
           <SpotlightCard
             key={project.title}
-            // flex-col + mt-auto (kat tag di bawah) = tag tech sentiasa di bawah card,
-            // walaupun description panjang pendek berbeza
+            // flex-col + mt-auto (on the tags below) = tech tags always sit at the bottom of the card,
+            // even when descriptions differ in length
             className="reveal flex flex-col hover:-translate-y-1"
           >
             <div className="flex items-start justify-between gap-4">
@@ -20,13 +20,13 @@ export default function Projects() {
                 {project.client && (
                   <p className="mb-1 font-mono text-xs text-muted">{project.client}</p>
                 )}
-                {/* group-hover = tajuk jadi accent bila hover KAD (bukan tajuk) */}
+                {/* group-hover = title turns accent when the CARD is hovered (not just the title) */}
                 <h3 className="text-lg font-semibold transition-colors group-hover:text-accent">
                   {project.title}
                 </h3>
               </div>
 
-              {/* Ikon link: hanya keluar kalau link wujud dalam data */}
+              {/* Link icons: only shown if the link exists in the data */}
               <div className="flex shrink-0 gap-3 text-muted">
                 {project.github && (
                   <a

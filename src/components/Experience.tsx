@@ -15,7 +15,7 @@ export default function Experience() {
           >
             <ul className="mt-5 space-y-2 border-t border-border pt-5 text-muted">
               {job.points.map((point) => (
-                // flex + "▹" = bullet custom warna accent
+                // flex + "▹" = custom bullet in the accent colour
                 <li key={point} className="flex gap-3 leading-relaxed">
                   <span className="text-accent" aria-hidden>
                     ▹

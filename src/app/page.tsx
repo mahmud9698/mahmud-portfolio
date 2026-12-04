@@ -7,7 +7,7 @@ import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
-// page.tsx = homepage. Dia cuma "susun" component ikut turutan.
+// page.tsx = the homepage. It just "arranges" the components in order.
 export default function Home() {
   return (
     <>

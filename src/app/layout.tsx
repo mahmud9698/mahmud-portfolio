@@ -6,7 +6,7 @@ import BackToTop from "@/components/BackToTop";
 import Background from "@/components/Background";
 import "./globals.css";
 
-// Font: Next.js download & host sendiri (laju, takde layout shift)
+// Fonts: Next.js downloads & self-hosts them (fast, no layout shift)
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -17,12 +17,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// Metadata: title kat tab browser + preview bila share link (LinkedIn, WhatsApp...)
+// Metadata: the browser tab title + the preview when the link is shared (LinkedIn, WhatsApp...)
 const title = `${profile.name} | ${profile.role}`;
 
 export const metadata: Metadata = {
-  // metadataBase = domain untuk URL gambar preview (og:image). Tanpa ni, Next.js teka domain
-  // dari Vercel — dan tekaan tu boleh salah (cth: domain lama lepas tukar nama).
+  // metadataBase = the domain used for the preview image URL (og:image). Without it, Next.js guesses
+  // the domain from Vercel — and that guess can be wrong (e.g. an old domain after a rename).
   metadataBase: new URL(siteUrl),
   title,
   description: profile.tagline,
@@ -35,8 +35,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // suppressHydrationWarning: script di bawah ubah data-theme sebelum React load,
-    // jadi kita bagitahu React "takpe, ikut apa yang ada dalam browser"
+    // suppressHydrationWarning: the script below changes data-theme before React loads,
+    // so we tell React "that's fine, keep whatever the browser has"
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}

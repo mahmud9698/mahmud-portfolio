@@ -3,27 +3,27 @@
 import { useEffect, useRef } from "react";
 
 /*
-  Hook untuk animasi yang dilukis guna <canvas>.
+  Hook for animations drawn with <canvas>.
 
-  Kenapa canvas? Untuk ratusan titik & garisan yang bergerak setiap frame, canvas jauh lebih
-  laju daripada ratusan <div>. Hook ni urus benda "paip":
-  - saiz canvas ikut elemen induk (parent), tajam kat skrin retina (devicePixelRatio)
-  - kedudukan mouse (relatif pada canvas)
-  - warna dari CSS variable (--accent, --foreground), update bila tukar theme
-  - loop animasi (requestAnimationFrame) + cleanup
-  Yang guna hook ni cuma tulis fungsi "lukis satu frame".
+  Why canvas? For hundreds of dots & lines moving every frame, canvas is much
+  faster than hundreds of <div>s. This hook handles the "plumbing":
+  - canvas size follows the parent element, sharp on retina screens (devicePixelRatio)
+  - mouse position (relative to the canvas)
+  - colors from CSS variables (--accent, --foreground), updated on theme switch
+  - the animation loop (requestAnimationFrame) + cleanup
+  Callers only write a "draw one frame" function.
 */
 
 export type Frame = {
   ctx: CanvasRenderingContext2D;
-  w: number; // lebar canvas (px CSS)
+  w: number; // canvas width (CSS px)
   h: number;
-  dt: number; // masa sejak frame lepas (saat)
+  dt: number; // time since the last frame (seconds)
   mouse: { x: number; y: number; active: boolean };
   colors: { accent: string; fg: string };
 };
 
-// Factory = fungsi yang cipta fungsi lukis (supaya setiap canvas ada "memori" sendiri)
+// Factory = a function that creates the draw function (so each canvas has its own "memory")
 export type DrawFactory = () => (f: Frame) => void;
 
 export function useCanvas(factory: DrawFactory) {
@@ -48,7 +48,7 @@ export function useCanvas(factory: DrawFactory) {
       const s = getComputedStyle(document.documentElement);
       colors.accent = s.getPropertyValue("--accent").trim() || colors.accent;
       colors.fg = s.getPropertyValue("--foreground").trim() || colors.fg;
-      if (reduce) render(performance.now()); // statik: lukis semula dengan warna baru
+      if (reduce) render(performance.now()); // static: redraw with the new colors
     }
 
     function resize() {
@@ -60,7 +60,7 @@ export function useCanvas(factory: DrawFactory) {
       canvas!.style.width = `${w}px`;
       canvas!.style.height = `${h}px`;
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (reduce) render(performance.now()); // reduce motion: lukis sekali je
+      if (reduce) render(performance.now()); // reduce motion: draw only once
     }
 
     function render(now: number) {
@@ -77,7 +77,7 @@ export function useCanvas(factory: DrawFactory) {
     }
 
     const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return; // phone: takde "hover", skip
+      if (e.pointerType !== "mouse") return; // phones: no "hover", skip
       const r = canvas!.getBoundingClientRect();
       mouse.x = e.clientX - r.left;
       mouse.y = e.clientY - r.top;
@@ -85,10 +85,10 @@ export function useCanvas(factory: DrawFactory) {
     };
     const onLeave = () => (mouse.active = false);
 
-    // Tukar theme = attribute data-theme berubah → baca warna baru
+    // Theme switch = data-theme attribute changes → read the new colors
     const observer = new MutationObserver(readColors);
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    // Saiz parent berubah (resize window, panel menu buka) → saiz semula canvas
+    // Parent size changes (window resize, menu panel opens) → resize the canvas
     const sizer = new ResizeObserver(resize);
     sizer.observe(parent);
 
