@@ -21,7 +21,7 @@ export default function Contact() {
           My inbox is always open — I&apos;ll get back to you as soon as I can.
         </p>
 
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
+        <div className="mt-10 flex flex-col md:flex-row md:justify-center gap-4">
           {/* mailto: = buka app email user dengan alamat dah terisi */}
           <a
             href={`mailto:${contact.email}`}
