@@ -2,7 +2,7 @@
 
 Personal portfolio website showcasing my experience, projects and contact details.
 
-**Live site:** https://mahmud-portfolio-site.vercel.app
+**Live site:** https://mahmud-sayuti.vercel.app
 
 ## Tech Stack
 
