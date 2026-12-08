@@ -30,7 +30,7 @@ export type Education = {
 };
 
 // Live website URL. Used for link previews (OG image) — if the domain changes, update it here.
-export const siteUrl = "https://mahmud-portfolio-site.vercel.app";
+export const siteUrl = "https://mahmud-sayuti.vercel.app";
 
 export const profile = {
   name: "Mahmud Sayuti",
@@ -95,7 +95,7 @@ export const projects: Project[] = [
     description:
       "This website — a minimal, responsive portfolio with dark mode, built from scratch.",
     tech: ["Next.js", "React", "Tailwind CSS", "TypeScript"],
-    github: "https://github.com/mahmud9698", // TODO: change to the repo link once pushed
+    github: "https://github.com/mahmud9698/mahmud-portfolio",
   },
 ];
 
